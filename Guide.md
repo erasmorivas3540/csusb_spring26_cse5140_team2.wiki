@@ -1,4 +1,3 @@
-<img width="437" height="614" alt="cs5140 phase 1 flowchart" src="https://github.com/user-attachments/assets/ac902b7c-2ccf-406e-ad81-ff88421c2838" />
 # 🧠 Phase 1: Neural Networks Implementation Guide
 
 ---
@@ -23,7 +22,7 @@ The primary objectives are:
 The diagram below summarizes the complete Phase 1 pipeline.
 
 <p align="center">
-  <img src="[images/phase1_flowchart.png](https://github.com/user-attachments/assets/ac902b7c-2ccf-406e-ad81-ff88421c2838)" width="700">
+  <img width="437" height="614" alt="cs5140 phase 1 flowchart" src="https://github.com/user-attachments/assets/ac902b7c-2ccf-406e-ad81-ff88421c2838" />
 </p>
 
 This flowchart represents the structured progression from data preparation to final evaluation and analysis.
