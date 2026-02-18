@@ -1,93 +1,104 @@
+<img width="437" height="614" alt="cs5140 phase 1 flowchart" src="https://github.com/user-attachments/assets/ac902b7c-2ccf-406e-ad81-ff88421c2838" />
 # 🧠 Phase 1: Neural Networks Implementation Guide
 
 ---
 
 ## 📌 Overview
 
-Phase 1 focuses on building a rigorous modeling pipeline using both classical statistical models and neural networks.  
+Phase 1 establishes a rigorous modeling pipeline using both classical statistical models and neural networks.  
 
-The purpose of this phase is to:
+The primary objectives are:
 
-- Establish clean and reproducible data splits  
+- Maintain strict data split integrity  
 - Build a strong baseline model  
-- Implement a regularized neural network  
+- Implement and tune a regularized neural network  
 - Evaluate models fairly and without leakage  
 - Interpret and compare results  
+- Produce a fully reproducible analysis notebook  
 
-This document explains both **what to do** and **why it matters**.
+---
+
+# 📊 Phase 1 Workflow Overview
+
+The diagram below summarizes the complete Phase 1 pipeline.
+
+<p align="center">
+  <img src="[images/phase1_flowchart.png](https://github.com/user-attachments/assets/ac902b7c-2ccf-406e-ad81-ff88421c2838)" width="700">
+</p>
+
+This flowchart represents the structured progression from data preparation to final evaluation and analysis.
 
 ---
 
 # 📚 Key Concepts
 
-Before starting, it is important to understand the following terms.
+Before beginning implementation, understand the following foundational concepts:
 
 ## 🔹 Empirical Risk
-The average prediction error of a model on a dataset.  
-Training minimizes empirical risk on the training data.
+The average prediction error of a model on observed training data.
 
 ## 🔹 Data Leakage
-When information from validation or test sets accidentally influences model training.  
-This leads to overly optimistic results.
+When information from validation or test data unintentionally influences model training.
 
 ## 🔹 Baseline Model
-A simple reference model used for comparison.  
-It establishes a performance floor and helps determine whether a complex model truly adds value.
+A simple reference model used to evaluate whether more complex models provide meaningful improvements.
 
 ## 🔹 Feature Engineering
-The process of transforming raw data into meaningful input variables (features) that improve model performance.
+The process of transforming raw data into structured input variables that better represent meaningful patterns.
 
 ## 🔹 Regularization
-Techniques that prevent overfitting by controlling model complexity.
+Techniques used to prevent overfitting by controlling model complexity.
 
 ## 🔹 Overfitting
 When a model performs well on training data but poorly on unseen data.
 
 ## 🔹 Holdout Set
-A portion of data that is completely untouched during model development and used only for final evaluation.
+A portion of data reserved exclusively for final evaluation.
 
 ---
 
 # Step 1: Data Preparation & Baseline  
 📅 Deadline: Thursday, Feb 12
 
+This step ensures clean data splits and establishes a performance benchmark.
+
 ---
 
 ## 1.1 Data Setup
 
-### What to Do
+### Objectives
 
 - Load all 1,000,000 rows.
 - Shuffle using a fixed random seed.
-- Split:
+- Split dataset:
   - 50% → Final Holdout Set (never use until final evaluation)
   - 50% → Development Data
 
 ### Why This Matters
 
-A holdout set simulates real-world deployment.  
-If you tune your model using it, evaluation becomes biased.
+The holdout set simulates real-world deployment.  
+Using it during tuning invalidates evaluation results.
 
-Using a fixed random seed ensures:
-- Reproducibility
-- Consistent experimental comparison
+A fixed random seed ensures reproducibility.
 
 ---
 
 ## 1.2 Development Split
 
-From the 50% development portion:
+From the 50% development data:
 
 - 2/3 → Training Set
 - 1/3 → Validation Set
 
 ### Purpose
 
-- Training Set: Learn model parameters  
-- Validation Set: Select hyperparameters  
-- Holdout Set: Final unbiased evaluation  
+| Set | Purpose |
+|------|---------|
+| Training | Learn model parameters |
+| Validation | Hyperparameter tuning |
+| Holdout | Final unbiased evaluation |
 
-This three-way split prevents overfitting to validation or test data.
+Strict separation prevents leakage.
 
 ---
 
@@ -95,66 +106,61 @@ This three-way split prevents overfitting to validation or test data.
 
 ### Definition
 
-Feature engineering transforms raw variables into structured inputs that better represent underlying patterns.
+Feature engineering transforms raw inputs into meaningful structured predictors.
 
 ### Feature Families
 
 #### Temporal Features
-Time-based signals such as:
-- Hour
-- Day of week
-- Month
-- Seasonal patterns
-
-These capture cyclical behavior.
+- Hour of day  
+- Day of week  
+- Month / season  
+- Cyclical encodings  
 
 #### Spatial / Distance Features
-Features related to:
-- Geographic position
-- Distance to key points
-- Local density metrics
-
-These capture location-based effects.
+- Geographic coordinates  
+- Distance-based metrics  
+- Local density estimates  
 
 #### Proxy Variables
-Engineered variables that approximate hidden mechanisms using observable data.
+Engineered signals approximating latent mechanisms.
 
 ### Best Practices
 
-- Avoid target leakage.
-- Document transformations.
-- Standardize inputs if necessary.
-- Keep pipeline reproducible.
+- Avoid target leakage  
+- Normalize if needed  
+- Document transformations  
+- Keep preprocessing reproducible  
 
 ---
 
 ## 1.4 Baseline Model
 
-### What is a Baseline?
+### Definition
 
-A simple model used as a performance benchmark.
+A simple benchmark model for comparison.
 
 ### Models to Implement
 
 - Linear Regression  
-- Ridge Regression (adds L2 penalty)
-- Lasso Regression (adds L1 penalty)
+- Ridge Regression  
+- Lasso Regression  
+
+### Evaluation Metrics
+
+- RMSE (Root Mean Squared Error)  
+- MAE (Mean Absolute Error)  
+- R² (Coefficient of Determination)  
 
 ### Why Baselines Matter
 
-If your neural network does not outperform the baseline,  
-it may not justify added complexity.
-
-### Metrics to Record
-
-- RMSE (Root Mean Squared Error)
-- MAE (Mean Absolute Error)
-- R² (Coefficient of Determination)
+If the neural network does not outperform the baseline, its complexity may not be justified.
 
 ---
 
 # Step 2: Neural Network Implementation  
 📅 Deadline: Thursday, Feb 19
+
+This step builds and tunes a regularized neural network.
 
 ---
 
@@ -162,14 +168,13 @@ it may not justify added complexity.
 
 ### What is a Neural Network?
 
-A function approximator composed of layers of weighted connections and nonlinear activations.
+A layered function approximator that learns nonlinear relationships between inputs and outputs.
 
 ### Tabular Neural Network
 
-For structured data:
-- Fully connected layers
-- Nonlinear activation functions
-- Regularization components
+- Fully connected layers  
+- Nonlinear activation functions  
+- Regularization components  
 
 ### Regularization Methods
 
@@ -177,25 +182,29 @@ For structured data:
 Randomly disables neurons during training to prevent co-adaptation.
 
 #### Weight Decay
-Penalizes large weights to reduce model complexity.
+Penalizes large weights to reduce overfitting.
 
 ---
 
 ## 2.2 Hyperparameter Tuning
 
-### What are Hyperparameters?
+### Definition
 
-Settings that control training but are not learned directly:
-- Learning rate
-- Batch size
-- Number of layers
-- Dropout rate
+Hyperparameters are training settings not learned directly.
 
-### Tuning Rules
+Examples:
+- Learning rate  
+- Batch size  
+- Dropout rate  
+- Number of layers  
 
-- 20–50 trials maximum
-- Tune only on validation set
-- Never use holdout set for tuning
+### Rules
+
+- 20–50 trials maximum  
+- Tune only on validation set  
+- Never access holdout set  
+
+Document all tuning decisions.
 
 ---
 
@@ -203,15 +212,15 @@ Settings that control training but are not learned directly:
 
 After selecting the best validation model:
 
-- Evaluate once on final holdout set.
+- Evaluate once on the final holdout set.
 - Report:
-  - RMSE
-  - MAE
-  - R²
+  - RMSE  
+  - MAE  
+  - R²  
 
-### Why Only Once?
+### Important
 
-Repeated evaluation on the holdout set effectively turns it into a validation set and causes leakage.
+Repeated evaluation on holdout data causes leakage.
 
 ---
 
@@ -224,14 +233,14 @@ Repeated evaluation on the holdout set effectively turns it into a validation se
 
 ### Definition
 
-A method for measuring how much each feature influences predictions.
+Measures how much each feature influences predictions.
 
 ### Methods
 
-- SHAP (model-based explanation)
-- Permutation Importance (measures performance drop when feature is shuffled)
+- SHAP values  
+- Permutation importance  
 
-Group correlated features if needed.
+Group correlated features if necessary.
 
 ---
 
@@ -242,9 +251,10 @@ Primary hypothesis:
 > The neural network outperforms the baseline model.
 
 Compare using:
-- RMSE
-- MAE
-- R²
+
+- RMSE  
+- MAE  
+- R²  
 
 Reserve MAPE for later phases.
 
@@ -254,12 +264,12 @@ Reserve MAPE for later phases.
 
 Ensure:
 
-- `NN_Analysis.ipynb` runs end-to-end
-- Fixed random seeds
-- Clean modular code
-- No hard-coded paths
-- Works on NRP environment
-- Clear markdown explanations
+- `NN_Analysis.ipynb` runs end-to-end  
+- Fixed random seeds  
+- Clean modular code  
+- No hard-coded paths  
+- Works in NRP environment  
+- Clear explanations in markdown  
 
 ---
 
@@ -267,12 +277,12 @@ Ensure:
 
 Phase 1 is complete when:
 
-- Data splits are clean and reproducible
-- Baseline model is validated
-- Neural network is tuned without leakage
-- Final holdout evaluation is unbiased
-- Feature importance is clearly interpreted
-- Notebook runs cleanly and reproducibly
+- Data splits are reproducible and clean  
+- Baseline is validated  
+- Neural network is properly regularized  
+- Final evaluation is unbiased  
+- Feature importance is interpretable  
+- Notebook executes fully and cleanly  
 
 ---
 
@@ -280,6 +290,7 @@ Phase 1 is complete when:
 
 By the end of Phase 1, you should have:
 
-- A fair comparison between simple and complex models
-- A robust neural network implementation
-- A clean experimental framework ready for extension
+- A reliable experimental framework  
+- A fair comparison between simple and complex models  
+- A robust neural network implementation  
+- A reproducible and documented analysis pipeline  
